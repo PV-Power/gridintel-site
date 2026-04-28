@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridIntel Ireland — Free Site Assessment</title>
+<meta name="description" content="Free solar and grid connection assessment for Irish farms, businesses and community groups. Eight questions. Plain-English result in minutes.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-mid: #9FE1CB;
+    --text: #1a1a1a;
+    --text-mid: #555;
+    --text-light: #888;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --surface: #fff;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    flex-shrink: 0;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-back {
+    font-size: 13px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .nav-back:hover { color: var(--text); }
+
+  .header-tag {
+    font-size: 12px;
+    color: var(--green-dark);
+    background: var(--green-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.5s ease;
+    border-radius: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    min-height: 0;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-y: auto;
+  }
+
+  .sidebar-intro { margin-bottom: 2rem; }
+
+  .sidebar-intro h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .sidebar-intro p {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+  }
+
+  .step {
+    display: flex;
+    gap: 0.875rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 24px;
+  }
+
+  .step-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .step-dot.active { border-color: var(--green); background: var(--green); color: #fff; }
+
+  .step-dot.done {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .step-dot.done::after { content: '✓'; font-size: 11px; }
+  .step-dot.done span { display: none; }
+
+  .step-line {
+    width: 1.5px;
+    flex: 1;
+    background: var(--border);
+    margin: 3px 0;
+    min-height: 12px;
+  }
+
+  .step-line.done { background: var(--green-mid); }
+
+  .step-content { flex: 1; padding-top: 2px; }
+
+  .step-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .step-label.active { color: var(--green-dark); }
+  .step-label.done { color: var(--green); }
+
+  .step-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .disclaimer {
+    margin-top: 1.5rem;
+    padding: 0.875rem;
+    background: #fafaf8;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11.5px;
+    color: var(--text-light);
+    line-height: 1.55;
+  }
+
+  .disclaimer strong {
+    color: var(--text-mid);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CHAT AREA ── */
+  .chat-area {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 57px);
+    position: sticky;
+    top: 57px;
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    scroll-behavior: smooth;
+  }
+
+  .msg {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 680px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.user { flex-direction: row-reverse; align-self: flex-end; }
+
+  .msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--green-dark);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .msg.user .msg-avatar { background: #f0f0f0; color: var(--text-mid); }
+
+  .msg-bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    border-top-left-radius: 3px;
+    padding: 0.875rem 1.1rem;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    max-width: 560px;
+  }
+
+  .msg.user .msg-bubble {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 3px;
+  }
+
+  .msg-bubble p { margin-bottom: 0.5rem; }
+  .msg-bubble p:last-child { margin-bottom: 0; }
+  .msg-bubble ul { margin: 0.5rem 0 0.5rem 1.1rem; }
+  .msg-bubble ul li { margin-bottom: 0.25rem; font-size: 13.5px; }
+  .msg-bubble strong { font-weight: 500; }
+
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.875rem;
+  }
+
+  .qr-btn {
+    background: var(--green-light);
+    border: 1px solid var(--green-mid);
+    color: var(--green-dark);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .qr-btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+  .qr-btn:disabled { opacity: 0.45; cursor: default; }
+
+  .typing-indicator {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    animation: fadeUp 0.2s ease;
+  }
+
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 0.875rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    border-top-left-radius: 3px;
+  }
+
+  .typing-dots span {
+    width: 7px;
+    height: 7px;
+    background: var(--border);
+    border-radius: 50%;
+    animation: dot 1.2s infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dot {
+    0%, 60%, 100% { background: var(--border); transform: scale(1); }
+    30% { background: var(--green); transform: scale(1.2); }
+  }
+
+  /* ── RESULT CARD ── */
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 0.5rem;
+    width: 100%;
+    max-width: 580px;
+  }
+
+  .rating-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+
+  .pill-green { background: var(--green-light); color: var(--green-dark); }
+  .pill-amber { background: #FEF3C7; color: #92400E; }
+  .pill-red   { background: #FEE2E2; color: #991B1B; }
+
+  /* ── INPUT AREA ── */
+  .input-area {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .input-wrap {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    transition: border-color 0.15s;
+  }
+
+  .input-wrap:focus-within { border-color: var(--green); }
+
+  textarea {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    resize: none;
+    padding: 11px 0;
+    outline: none;
+    max-height: 120px;
+    line-height: 1.5;
+  }
+
+  textarea::placeholder { color: var(--text-light); }
+
+  .send-btn {
+    width: 38px;
+    height: 38px;
+    background: var(--green);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .send-btn:hover { background: var(--green-dark); }
+  .send-btn:disabled { background: var(--border); cursor: default; }
+  .send-btn svg { width: 16px; height: 16px; fill: #fff; }
+
+  .input-hint {
+    font-size: 11px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 0.4rem;
+    flex-shrink: 0;
+    padding-bottom: 0.25rem;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">Grid<span>Intel</span> Ireland</a>
+  <div class="nav-right">
+    <a href="../index.html" class="nav-back">← Back to site</a>
+    <a href="../contact/" style="font-size:13px;color:var(--text-mid);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-mid)'">Request full assessment</a>
+    <div class="header-tag">Free Site Assessment</div>
+  </div>
+</nav>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress" style="width: 0%"></div>
+</div>
+
+<main>
+  <aside class="sidebar">
+    <div class="sidebar-intro">
+      <h1>Solar &amp; Grid Assessment</h1>
+      <p>Answer eight questions about your site. We'll return an initial assessment of viability, grid connection outlook, and estimated financials.</p>
+    </div>
+
+    <div class="step-list" id="stepList">
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-0"><span>1</span></div>
+          <div class="step-line" id="line-0"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-0">Site type</div>
+          <div class="step-desc">Farm, business or community</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-1"><span>2</span></div>
+          <div class="step-line" id="line-1"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-1">Location</div>
+          <div class="step-desc">County or Eircode</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-2"><span>3</span></div>
+          <div class="step-line" id="line-2"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-2">Available area</div>
+          <div class="step-desc">Roof or land in m² or acres</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-3"><span>4</span></div>
+          <div class="step-line" id="line-3"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-3">Electricity spend</div>
+          <div class="step-desc">Annual bill or monthly average</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-4"><span>5</span></div>
+          <div class="step-line" id="line-4"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-4">Connection type</div>
+          <div class="step-desc">Single or three phase</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-5"><span>6</span></div>
+          <div class="step-line" id="line-5"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-5">Primary goal</div>
+          <div class="step-desc">Savings, revenue or independence</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-6"><span>7</span></div>
+          <div class="step-line" id="line-6"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-6">Battery storage</div>
+          <div class="step-desc">Interest in co-located storage</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-indicator">
+          <div class="step-dot" id="dot-7"><span>8</span></div>
+        </div>
+        <div class="step-content">
+          <div class="step-label" id="lbl-7">Timeline</div>
+          <div class="step-desc">How soon you want to proceed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Important note</strong>
+      This is a desktop assessment based on publicly available data. It does not replace specialist engineering, legal or grid connection consultant advice. All figures are indicative.
+    </div>
+  </aside>
+
+  <div class="chat-area">
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea id="userInput" placeholder="Type your answer here…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <div class="input-hint">Your information is used only to generate this assessment</div>
+  </div>
+</main>
+
+<script>
+const STEPS = [
+  { key: 'siteType',   label: 'Site type',         question: "What type of site are you assessing?", replies: ["Farm / agricultural", "Business / commercial", "Community group"] },
+  { key: 'location',   label: 'Location',           question: "What county is the site in? (Or share your Eircode if you're happy to — it helps with grid infrastructure mapping.)", replies: ["Clare", "Galway", "Tipperary", "Cork", "Wexford", "Other county"] },
+  { key: 'area',       label: 'Available area',     question: "How much roof or land area do you have available for solar panels? You can give a rough estimate — square metres for rooftops, or acres for ground-mount land.", replies: ["Under 500 m² (rooftop)", "500–2,000 m² (rooftop)", "1 acre (ground-mount)", "2 acres (ground-mount)", "3–5 acres (ground-mount)", "Over 5 acres (ground-mount)"] },
+  { key: 'spend',      label: 'Electricity spend',  question: "What is your approximate annual electricity spend? Even a rough figure is fine — this is the single most important input for the financial assessment.", replies: ["Under €5,000/yr", "€5,000–€15,000/yr", "€15,000–€40,000/yr", "Over €40,000/yr"] },
+  { key: 'connection', label: 'Connection type',    question: "Do you know whether your site has a single-phase or three-phase electricity connection? Three-phase is common on farms and larger commercial premises.", replies: ["Single phase", "Three phase", "Not sure"] },
+  { key: 'goal',       label: 'Primary goal',       question: "What is your main objective with this project? There is no wrong answer — it shapes the financial modelling.", replies: ["Reduce electricity bills", "Generate export revenue", "Full energy independence", "Combination of all three"] },
+  { key: 'storage',    label: 'Battery storage',    question: "Have you considered adding battery storage alongside solar? This can significantly improve self-consumption and provides resilience during grid outages.", replies: ["Yes, very interested", "Maybe — open to it", "No, solar only for now"] },
+  { key: 'timeline',   label: 'Timeline',           question: "How soon are you looking to move forward — and where are you in the process? Have you spoken to any installers or consultants yet?", replies: ["Ready to move now", "Within 6–12 months", "Still exploring options", "Just researching"] }
+];
+
+let currentStep = 0;
+let answers = {};
+
+function init() {
+  // Pick up Eircode passed from homepage if present
+  const savedEircode = sessionStorage.getItem('gridintel_eircode');
+  if (savedEircode) sessionStorage.removeItem('gridintel_eircode');
+
+  addBotMessage("Welcome to the GridIntel Ireland site assessment. I'll ask you eight questions about your site and return a plain-English initial assessment covering solar potential, grid connection outlook, and estimated financials. Ready to start?", [
+    { label: "Let's go", action: () => nextQuestion() }
+  ]);
+}
+
+function nextQuestion() {
+  if (currentStep >= STEPS.length) { generateResult(); return; }
+  const step = STEPS[currentStep];
+  updateSidebar(currentStep, 'active');
+  addBotMessage(step.question, step.replies.map(r => ({ label: r, action: () => handleReply(r) })));
+  updateProgress();
+}
+
+function handleReply(text) {
+  const step = STEPS[currentStep];
+  answers[step.key] = text;
+  addUserMessage(text);
+  updateSidebar(currentStep, 'done');
+  currentStep++;
+  if (currentStep >= STEPS.length) {
+    setTimeout(() => {
+      addBotMessage("Thanks — I have everything I need. Generating your assessment now…");
+      setTimeout(generateResult, 1200);
+    }, 400);
+  } else {
+    setTimeout(nextQuestion, 500);
+  }
+  updateProgress();
+}
+
+function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoResize(input);
+  if (currentStep < STEPS.length) {
+    answers[STEPS[currentStep].key] = text;
+    addUserMessage(text);
+    updateSidebar(currentStep, 'done');
+    currentStep++;
+    if (currentStep >= STEPS.length) {
+      setTimeout(() => {
+        addBotMessage("Thanks — I have everything I need. Generating your assessment now…");
+        setTimeout(generateResult, 1200);
+      }, 400);
+    } else {
+      setTimeout(nextQuestion, 500);
+    }
+    updateProgress();
+  }
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function addBotMessage(text, quickReplies) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  let qrHtml = '';
+  if (quickReplies && quickReplies.length) {
+    qrHtml = '<div class="quick-replies">' +
+      quickReplies.map((qr, i) => `<button class="qr-btn" onclick="qrAction(${i})">${qr.label}</button>`).join('') +
+      '</div>';
+    window.__qrActions = quickReplies.map(q => q.action);
+  }
+  div.innerHTML = `
+    <div class="msg-avatar">GI</div>
+    <div>
+      <div class="msg-bubble"><p>${text}</p></div>
+      ${qrHtml}
+    </div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function qrAction(i) {
+  if (window.__qrActions && window.__qrActions[i]) {
+    document.querySelectorAll('.qr-btn').forEach(b => b.disabled = true);
+    window.__qrActions[i]();
+  }
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.innerHTML = `<div class="msg-avatar">You</div><div class="msg-bubble"><p>${text}</p></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function updateSidebar(idx, state) {
+  const dot  = document.getElementById(`dot-${idx}`);
+  const lbl  = document.getElementById(`lbl-${idx}`);
+  const line = document.getElementById(`line-${idx}`);
+  if (dot)  { dot.className  = `step-dot ${state}`; if (state !== 'done') dot.innerHTML = `<span>${idx+1}</span>`; else dot.innerHTML = ''; }
+  if (lbl)  { lbl.className  = `step-label ${state}`; }
+  if (line && state === 'done') line.classList.add('done');
+}
+
+function updateProgress() {
+  document.getElementById('progress').style.width = Math.round((currentStep / STEPS.length) * 100) + '%';
+}
+
+function generateResult() {
+  const msgs = document.getElementById('messages');
+  const typing = document.createElement('div');
+  typing.className = 'typing-indicator';
+  typing.id = 'typing';
+  typing.innerHTML = `<div class="msg-avatar">GI</div><div class="typing-dots"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    document.getElementById('typing')?.remove();
+    const a = answers;
+    const r = buildResult(a);
+
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.style.maxWidth = '660px';
+    div.style.width = '100%';
+
+    div.innerHTML = `
+      <div class="msg-avatar">GI</div>
+      <div style="flex:1;width:100%;">
+        <div class="msg-bubble" style="max-width:100%;border-radius:12px;border-top-left-radius:3px;margin-bottom:12px;">
+          <p>Here is the initial assessment for your <strong>${a.siteType||'site'}</strong> in <strong>${a.location||'Ireland'}</strong>. Figures are based on your inputs and published Irish solar and grid data — not quotes. A full assessment will sharpen every number.</p>
+        </div>
+        <div class="result-card">
+
+          <div style="background:#0F6E56;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;">GridIntel Site Assessment</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:17px;color:#fff;font-weight:400;">${r.siteDescription}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:3px;">Overall viability</div>
+              <div style="background:rgba(255,255,255,0.2);color:#fff;font-size:13px;font-weight:500;padding:4px 12px;border-radius:20px;display:inline-block;">${r.viability}</div>
+            </div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.875rem;">What this site can generate</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              ${['systemSize','annualGenKwh','homesEquiv','co2Saved'].map((k,i) => `
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--green);line-height:1;">${r[k]}</div>
+                <div style="font-size:11px;color:var(--text-light);margin-top:4px;line-height:1.3;">${['System capacity','kWh per year','Irish homes equiv.','t CO₂ avoided/yr'][i]}</div>
+              </div>`).join('')}
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:0.75rem;line-height:1.5;">${r.solarNote}</div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.875rem;">Potential cost savings</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Annual electricity saving</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green);">${r.annualSelfSave}</div>
+                <div style="font-size:12px;color:var(--text-light);margin-top:4px;">${r.selfConsumeKwh} kWh used on-site @ €0.28/kWh</div>
+              </div>
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Bill offset</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green);">${r.billOffsetPct}%</div>
+                <div style="font-size:12px;color:var(--text-light);margin-top:4px;">of your €${r.annualSpend.toLocaleString()} annual bill</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:0.75rem;line-height:1.5;">${r.savingsNote}</div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.875rem;">Potential export revenue</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Clean Export Guarantee income</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green);">${r.annualExportRev}</div>
+                <div style="font-size:12px;color:var(--text-light);margin-top:4px;">${r.exportKwh} kWh exported @ €0.135/kWh</div>
+              </div>
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Total annual benefit</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green);">${r.totalBenefit}</div>
+                <div style="font-size:12px;color:var(--text-light);margin-top:4px;">Savings + export combined</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:0.75rem;line-height:1.5;">${r.exportNote}</div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.875rem;">Rough project cost estimate</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Gross system cost</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);">${r.grossCapex}</div>
+              </div>
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">SEAI grant (est.)</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--green);">−${r.seaiGrant}</div>
+              </div>
+              <div style="background:var(--bg);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-size:12px;color:var(--text-light);margin-bottom:4px;">Net cost after grant</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);">${r.netCapex}</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:var(--green-light);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-size:12px;color:var(--green-dark);font-weight:500;margin-bottom:4px;">Indicative payback</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--green-dark);">${r.payback}</div>
+                <div style="font-size:11px;color:var(--green-dark);opacity:0.8;margin-top:2px;">after SEAI grant</div>
+              </div>
+              <div style="background:var(--green-light);border-radius:8px;padding:0.875rem;text-align:center;">
+                <div style="font-size:12px;color:var(--green-dark);font-weight:500;margin-bottom:4px;">25-year net return</div>
+                <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--green-dark);">${r.twentyFiveYrReturn}</div>
+                <div style="font-size:11px;color:var(--green-dark);opacity:0.8;margin-top:2px;">at flat energy prices</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:0.75rem;line-height:1.5;">${r.costNote}</div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.875rem;">Key flags for this project</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <div style="width:20px;height:20px;border-radius:50%;background:${r.gridFlagBg};color:${r.gridFlagColor};display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;">${r.gridFlagIcon}</div>
+                <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Grid connection</div><div style="font-size:12px;color:var(--text-mid);line-height:1.55;">${r.gridText}</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <div style="width:20px;height:20px;border-radius:50%;background:${r.planningFlagBg};color:${r.planningFlagColor};display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;">${r.planningFlagIcon}</div>
+                <div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Planning</div><div style="font-size:12px;color:var(--text-mid);line-height:1.55;">${r.planningText}</div></div>
+              </div>
+              ${r.storageFlag ? `<div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:20px;height:20px;border-radius:50%;background:#E1F5EE;color:#0F6E56;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;">B</div><div><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;">Battery storage</div><div style="font-size:12px;color:var(--text-mid);line-height:1.55;">${r.storageFlag}</div></div></div>` : ''}
+            </div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;background:#fafaf8;border-bottom:1px solid var(--border);">
+            <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--green-dark);margin-bottom:0.5rem;">Recommended next step</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.6;">${r.nextStep}</div>
+          </div>
+
+          <div style="padding:1rem 1.25rem;background:var(--surface);display:flex;gap:8px;">
+            <button style="flex:1;padding:9px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;background:var(--surface);border:1px solid var(--border);color:var(--text);" onclick="window.print()">Save as PDF</button>
+            <a href="../contact/" style="flex:1;padding:9px;border-radius:6px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;background:var(--green);border:1px solid var(--green);color:#fff;text-align:center;text-decoration:none;display:block;">Get full assessment →</a>
+          </div>
+
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#bbb;padding-left:2px;line-height:1.6;">
+          All figures are indicative estimates only. System costs, SEAI grant eligibility and grid connection costs must be confirmed by specialist assessment. This is not a quote or professional engineering advice.
+        </div>
+      </div>`;
+
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    updateProgress();
+    updateSidebar(7, 'done');
+  }, 2800);
+}
+
+function buildResult(a) {
+  const spendMap = { "Under €5,000/yr": 3500, "€5,000–€15,000/yr": 10000, "€15,000–€40,000/yr": 27000, "Over €40,000/yr": 65000 };
+  const spend = spendMap[a.spend] || 10000;
+
+  const areaMap = {
+    "Under 500 m² (rooftop)":      { sqm: 350,   isRoof: true  },
+    "500–2,000 m² (rooftop)":      { sqm: 1200,  isRoof: true  },
+    "1 acre (ground-mount)":       { sqm: 4047,  isRoof: false },
+    "2 acres (ground-mount)":      { sqm: 8094,  isRoof: false },
+    "3–5 acres (ground-mount)":    { sqm: 16187, isRoof: false },
+    "Over 5 acres (ground-mount)": { sqm: 24281, isRoof: false }
+  };
+  const areaDef   = areaMap[a.area] || { sqm: 4047, isRoof: false };
+  const usableSqm = areaDef.sqm * (areaDef.isRoof ? 0.75 : 0.65);
+  const isRooftop = areaDef.isRoof;
+
+  const westCounties = ['Clare','Galway','Mayo','Roscommon','Sligo','Leitrim','Donegal','Kerry','Limerick'];
+  const southEast    = ['Wexford','Waterford','Kilkenny','Carlow','Wicklow'];
+  const loc   = a.location || '';
+  const isWest = westCounties.some(c => loc.includes(c));
+  const isSE   = southEast.some(c => loc.includes(c));
+  const yieldKwhPerKwp = isWest ? 890 : isSE ? 1020 : 950;
+
+  const density       = isRooftop ? 0.12 : 0.085;
+  const kwpMaxFromArea = Math.min(usableSqm * density, 1000);
+  const rate          = 0.28;
+  const annualKwh     = spend / rate;
+  const kwpForConsumption = annualKwh / (yieldKwhPerKwp * 0.75);
+
+  const goal = a.goal || 'Combination of all three';
+  let kwp, sizingMode, unusedPotentialNote;
+
+  if (goal === 'Reduce electricity bills') {
+    const kwpTarget = Math.ceil(kwpForConsumption);
+    if (kwpTarget <= kwpMaxFromArea) {
+      kwp = Math.max(5, kwpTarget);
+      sizingMode = 'consumption';
+      const unusedKwp = Math.round(kwpMaxFromArea - kwp);
+      unusedPotentialNote = unusedKwp > 10 ? `Your site could physically support up to ${Math.round(kwpMaxFromArea)} kWp — significantly more than the ${kwp} kWp sized here.` : null;
+    } else {
+      kwp = Math.max(5, Math.round(kwpMaxFromArea));
+      sizingMode = 'area-constrained';
+      unusedPotentialNote = null;
+    }
+  } else {
+    kwp = Math.max(5, Math.round(kwpMaxFromArea));
+    sizingMode = 'maximised';
+    unusedPotentialNote = null;
+  }
+
+  const annualGen   = Math.round(kwp * yieldKwhPerKwp);
+  const selfConsumeRatio = goal === 'Reduce electricity bills' || goal === 'Full energy independence' ? 0.90 : goal === 'Generate export revenue' ? 0.30 : 0.70;
+  const selfConsumedKwh  = Math.min(annualGen * selfConsumeRatio, annualKwh);
+  const exportedKwh      = annualGen - selfConsumedKwh;
+  const selfSave         = Math.round(selfConsumedKwh * rate);
+  const exportRev        = Math.round(exportedKwh * 0.135);
+  const totalBenefit     = selfSave + exportRev;
+  const billOffsetAmt    = Math.min(selfSave, spend);
+  const billOffsetPct    = Math.min(100, Math.round((billOffsetAmt / spend) * 100));
+  const capexPerKwp      = isRooftop ? 1200 : 1050;
+  const capex            = Math.round(kwp * capexPerKwp);
+  const seaiGrant        = Math.round(Math.min(capex * 0.30, 162600));
+  const netCapex         = capex - seaiGrant;
+  const paybackYrs       = totalBenefit > 0 ? (netCapex / totalBenefit).toFixed(1) : 'N/A';
+
+  const sizeLabel = kwp >= 1000 ? (kwp/1000).toFixed(2) + ' MWp' : kwp >= 100 ? Math.round(kwp) + ' kWp' : kwp.toFixed(1) + ' kWp';
+  const pb = parseFloat(paybackYrs);
+  const viability = pb < 8 ? 'Strong' : pb < 12 ? 'Good' : 'Moderate';
+  const siteDescription = `${a.area || 'Site'} · ${a.siteType || 'Farm/Business'} · ${a.location || 'Ireland'}`;
+  const homesEquiv = Math.round(annualGen / 4200);
+  const co2Saved   = (annualGen * 0.000295).toFixed(1);
+  const fmt = n => '€' + Math.round(n).toLocaleString();
+  const twentyFiveYrNet    = Math.round(totalBenefit * 25 - netCapex);
+  const twentyFiveYrReturn = fmt(Math.max(0, twentyFiveYrNet));
+
+  const sizingContextNote = sizingMode === 'consumption'
+    ? `System sized to cover your current electricity consumption (${Math.round(annualKwh).toLocaleString()} kWh/yr). ${unusedPotentialNote || ''}`
+    : sizingMode === 'area-constrained'
+    ? `Your site area limits the system to ${sizeLabel} — this will cover a portion of your consumption.`
+    : `System sized to the full potential of your site. Your consumption (${Math.round(annualKwh).toLocaleString()} kWh/yr) is covered first; surplus is exported.`;
+
+  const solarNote = `${sizingContextNote} Based on ${isRooftop ? 'rooftop' : 'ground-mount'} density of ${isRooftop ? '0.12' : '0.085'} kWp/m² and a yield of ${yieldKwhPerKwp} kWh/kWp/yr for ${isWest ? 'west' : isSE ? 'south-east' : 'mid'} Ireland.`;
+  const savingsNote = sizingMode === 'consumption'
+    ? `System sized to match your consumption. Every unit generated on-site directly replaces imported electricity at €0.28/kWh.`
+    : `This site generates more electricity than your current consumption. Your bill is reduced to near zero, with surplus exported at the CEG rate.`;
+  const exportNote = exportedKwh < 100
+    ? `This system is primarily a self-consumption installation with minimal export.`
+    : `The Clean Export Guarantee (CEG) pays €0.135/kWh for every unit exported. Maximising self-consumption always gives the better return per kWh.`;
+  const costNote = `System cost based on Irish commercial benchmarks (${isRooftop ? '€1,200' : '€1,050'}/kWp installed). SEAI grant is illustrative — actual eligibility confirmed by scheme in full assessment. Grid connection cost not included (can range €5,000–60,000+).`;
+
+  const threePhase = a.connection === 'Three phase';
+  const notSure    = a.connection === 'Not sure';
+  let gridText, gridFlagBg, gridFlagColor, gridFlagIcon;
+  if (kwp <= 50) {
+    gridFlagBg = '#E1F5EE'; gridFlagColor = '#0F6E56'; gridFlagIcon = '✓';
+    gridText = threePhase ? `Small system — three-phase supply is well suited. ESB Networks notification required; typical timeline 6–9 months.` : `At ${sizeLabel}, connection requirements are modest. Confirm single or three-phase with ESB Networks at pre-application stage.`;
+  } else if (kwp <= 200) {
+    gridFlagBg = threePhase ? '#E1F5EE' : '#FEF3C7';
+    gridFlagColor = threePhase ? '#0F6E56' : '#92400E';
+    gridFlagIcon = threePhase ? '✓' : '!';
+    gridText = threePhase ? `Three-phase supply suits this system. A dedicated generation meter will be required. Budget €2,500–8,000 for connection.` : `Single-phase is insufficient for ${sizeLabel} with export. A three-phase upgrade is needed — routine but adds cost and time.`;
+  } else {
+    gridFlagBg = '#FEF3C7'; gridFlagColor = '#92400E'; gridFlagIcon = '!';
+    gridText = `At ${sizeLabel}, a dedicated generation connection is required. Cost typically €15,000–60,000 and 12–24 months. Engage a grid connection specialist early.`;
+  }
+
+  let planningText, planningFlagBg, planningFlagColor, planningFlagIcon;
+  if (isRooftop && kwp <= 50) {
+    planningFlagBg = '#E1F5EE'; planningFlagColor = '#0F6E56'; planningFlagIcon = '✓';
+    planningText = `Rooftop solar at this scale is typically exempted development in Ireland — no planning permission required.`;
+  } else if (isRooftop) {
+    planningFlagBg = '#FEF3C7'; planningFlagColor = '#92400E'; planningFlagIcon = '!';
+    planningText = `At ${sizeLabel}, exemption thresholds may still apply. A planning consultant can confirm quickly.`;
+  } else {
+    planningFlagBg = '#FEF3C7'; planningFlagColor = '#92400E'; planningFlagIcon = 'P';
+    planningText = `Ground-mount solar requires full planning permission. Strong track record in Ireland. Typical timeline: 4–6 months.`;
+  }
+
+  let storageFlag = '';
+  if (a.storage === 'Yes, very interested' || a.storage === 'Maybe — open to it') {
+    const bessSizeKwh = Math.max(10, Math.round(kwp * 0.5));
+    const bessCapex   = Math.round(bessSizeKwh * 600);
+    storageFlag = `A co-located battery of approximately ${bessSizeKwh} kWh would improve self-consumption and provide resilience. Indicative add-on cost: ${fmt(bessCapex)} before any supports.`;
+  }
+
+  const urgency = a.timeline === 'Ready to move now' || a.timeline === 'Within 6–12 months';
+  const nextStep = urgency
+    ? `Given your timeline, proceed to a full desktop assessment (€350–550, 5 working days). This pulls PVGIS irradiance data for your exact coordinates, runs the ESB Networks Minimum Cost Calculator, confirms SEAI grant eligibility and delivers a fully costed financial model.`
+    : `When ready, a full desktop assessment provides everything needed to make a confident decision. In the meantime: run the free ESB Minimum Cost Calculator at esbnetworks.ie and check SEAI supports at seai.ie.`;
+
+  return {
+    siteDescription, viability,
+    systemSize: sizeLabel,
+    annualGenKwh: Math.round(annualGen).toLocaleString(),
+    homesEquiv, co2Saved,
+    solarNote,
+    annualSelfSave: fmt(selfSave),
+    selfConsumeKwh: Math.round(selfConsumedKwh).toLocaleString(),
+    billOffsetPct, annualSpend: spend,
+    savingsNote,
+    annualExportRev: fmt(exportRev),
+    exportKwh: Math.round(exportedKwh).toLocaleString(),
+    totalBenefit: fmt(totalBenefit),
+    exportNote,
+    grossCapex: fmt(capex),
+    seaiGrant: fmt(seaiGrant),
+    netCapex: fmt(netCapex),
+    payback: paybackYrs + ' yr',
+    twentyFiveYrReturn,
+    costNote,
+    gridText, gridFlagBg, gridFlagColor, gridFlagIcon,
+    planningText, planningFlagBg, planningFlagColor, planningFlagIcon,
+    storageFlag, nextStep
+  };
+}
+
+window.onload = () => setTimeout(init, 400);
+</script>
+</body>
+</html>

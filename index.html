@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridIntel Ireland — Solar & Grid Intelligence for Irish Farms &amp; Business</title>
+<meta name="description" content="Plain-English solar and grid connection assessments for Irish farms, businesses and community groups. Free screening. Paid reports from €350.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────── -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Grid<span>Intel</span> Ireland</a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#intelligence">Intelligence</a></li>
+    <li><a href="contact/">Contact</a></li>
+    <li><a href="assess/" class="nav-cta">Free assessment →</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Solar &amp; Grid Intelligence · Ireland</div>
+    <h1>Cut energy costs.<br><em>Generate revenue.</em><br>Stop importing risk.</h1>
+    <p class="hero-sub">
+      Ireland imports 70% of its primary energy. Every crisis in the Middle East or Russia lands on your electricity bill. GridIntel provides plain-English assessments of what solar generation can do for your farm, business or community — and whether your site and grid connection can make it work.
+    </p>
+    <div class="hero-ctas">
+      <a href="assess/" class="btn-primary">Run free site assessment</a>
+      <a href="#how-it-works" class="btn-ghost">How it works ↓</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">70<span>%</span></div>
+        <div class="hero-stat-lbl">of Ireland's primary energy<br>is imported</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">€0.28<span>+</span></div>
+        <div class="hero-stat-lbl">per kWh — average Irish<br>commercial electricity rate</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">6–9<span> yr</span></div>
+        <div class="hero-stat-lbl">typical payback on a<br>well-sited solar system</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">€0.135</div>
+        <div class="hero-stat-lbl">Clean Export Guarantee —<br>paid for every kWh you export</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY NOW STRIP ───────────────────────────── -->
+<div class="why-now">
+  <div class="why-now-inner">
+    <div class="why-card">
+      <div class="why-num">70%</div>
+      <div class="why-label">
+        <strong>Energy import dependency</strong>
+        Ireland imports 70% of its primary energy. Every geopolitical shock lands directly on Irish electricity bills. This is the commercial case for generation, not just an environmental one.
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">€0.28+</div>
+      <div class="why-label">
+        <strong>Average Irish business rate</strong>
+        Commercial electricity costs have risen sharply and remain volatile. Every unit generated on-site replaces an imported one — at a cost that's already been paid through capital, not ongoing tariffs.
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">€18.9bn</div>
+      <div class="why-label">
+        <strong>CRU-approved grid investment 2026–2030</strong>
+        The Irish grid is being rebuilt for renewable energy. Early movers get better connection terms. The window to connect at reasonable cost is narrowing as the queue grows.
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">CEG</div>
+      <div class="why-label">
+        <strong>Clean Export Guarantee</strong>
+        Every kWh your site generates and exports is paid for — currently €0.135/kWh, set by the CRU and available to all eligible generators. This is income, not just saving.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUICK ESTIMATE ──────────────────────────── -->
+<section class="estimate" id="estimate">
+  <div class="section-inner">
+    <div class="section-tag">Quick estimate</div>
+    <h2 class="section-title">What could your site generate?</h2>
+    <p class="section-sub">Adjust the sliders for a rough sense of the numbers. For a full assessment — with grid connection analysis, planning context and detailed financials — use the free tool.</p>
+
+    <div class="estimate-grid">
+      <div class="estimate-controls">
+        <div class="estimate-field">
+          <label>
+            Available land or roof area
+            <span id="areaLabel">2 acres</span>
+          </label>
+          <input type="range" class="slider" id="areaSlider" min="1" max="12" value="5" oninput="updateEstimate()">
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="btnAcres" onclick="setUnit('acres')">Acres</button>
+            <button class="unit-btn" id="btnSqm" onclick="setUnit('sqm')">m²</button>
+          </div>
+        </div>
+
+        <div class="estimate-field">
+          <label>
+            Annual electricity spend
+            <span id="spendLabel">€15,000</span>
+          </label>
+          <input type="range" class="slider" id="spendSlider" min="1" max="10" value="4" oninput="updateEstimate()">
+        </div>
+
+        <div class="estimate-field">
+          <label>Installation type</label>
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="btnGround" onclick="setMount('ground')">Ground-mount</button>
+            <button class="unit-btn" id="btnRoof" onclick="setMount('roof')">Rooftop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate-result">
+        <div class="estimate-result-header">Indicative estimate — <span id="locationNote">mid-Ireland yield</span></div>
+        <div class="estimate-metrics">
+          <div class="est-metric">
+            <span class="est-metric-lbl">System capacity</span>
+            <span class="est-metric-val" id="estSize">—</span>
+          </div>
+          <div class="est-metric">
+            <span class="est-metric-lbl">Annual generation</span>
+            <span class="est-metric-val" id="estGen">—</span>
+          </div>
+          <div class="est-metric">
+            <span class="est-metric-lbl">Estimated annual saving</span>
+            <span class="est-metric-val" id="estSave">—</span>
+          </div>
+          <div class="est-metric">
+            <span class="est-metric-lbl">Indicative payback</span>
+            <span class="est-metric-val" id="estPayback">—</span>
+          </div>
+        </div>
+        <p class="estimate-note">Figures assume mid-Ireland solar yield (950 kWh/kWp/yr), €0.28/kWh electricity rate and 70% self-consumption. Not a quote. The full assessment uses your actual Eircode for precise solar data.</p>
+        <a href="assess/" class="estimate-cta">Run full assessment — it's free →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag">Services</div>
+    <h2 class="section-title">Three levels of assessment</h2>
+    <p class="section-sub">Start free. Go deeper when the numbers justify it. Every level is a standalone product — you are never committed to the next.</p>
+
+    <div class="services-grid">
+      <!-- Tier 1 -->
+      <div class="service-card">
+        <div class="service-card-top">
+          <div class="service-tier">Tier 1</div>
+          <div class="service-name">Free Site Screening</div>
+          <div class="service-price"><strong>Free</strong> · Returned within 48 hours</div>
+          <ul class="service-includes">
+            <li>Eight-question conversational assessment</li>
+            <li>Goal-aware system sizing (bills / revenue / independence)</li>
+            <li>Indicative solar yield by county</li>
+            <li>Rough CapEx, SEAI grant estimate and payback</li>
+            <li>Grid connection and planning flags</li>
+            <li>Plain-English recommended next step</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom">
+          <a href="assess/" class="service-link service-link-green">Start free assessment →</a>
+          <div class="service-turnaround">No sign-up required</div>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="service-card featured">
+        <div class="service-card-top">
+          <div class="service-tier">Tier 2 <span class="service-featured-tag">Most popular</span></div>
+          <div class="service-name">Full Desktop Assessment</div>
+          <div class="service-price"><strong>€350–550</strong> · Delivered in 5 working days</div>
+          <ul class="service-includes">
+            <li>PVGIS irradiance data for your exact coordinates</li>
+            <li>ESB Networks Minimum Cost Calculator run for your address</li>
+            <li>Nearest grid connection point and substation identified</li>
+            <li>SEAI grant eligibility confirmed by scheme</li>
+            <li>Fully costed financial model with energy price sensitivity</li>
+            <li>Planning exemption assessment</li>
+            <li>10-point structured report — PDF delivery</li>
+            <li>30-minute follow-up call included</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom">
+          <a href="contact/" class="service-link service-link-green">Request full assessment →</a>
+          <div class="service-turnaround">Invoice on delivery</div>
+        </div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="service-card">
+        <div class="service-card-top">
+          <div class="service-tier">Tier 3</div>
+          <div class="service-name">Energy Security Strategy</div>
+          <div class="service-price"><strong>€900–1,400</strong> · Bespoke timeline</div>
+          <ul class="service-includes">
+            <li>Everything in the full assessment</li>
+            <li>Load profile analysis and self-consumption optimisation</li>
+            <li>Battery storage financial modelling</li>
+            <li>EV charging and heat pump integration assessment</li>
+            <li>Energy price sensitivity — 5, 10 and 15-year scenarios</li>
+            <li>Staged investment roadmap</li>
+            <li>Installer and developer shortlist for your project scale</li>
+            <li>Two follow-up calls and ongoing email support</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom">
+          <a href="contact/" class="service-link service-link-outline">Discuss your project →</a>
+          <div class="service-turnaround">Suitable for 200 kWp+ projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ────────────────────────────── -->
+<section class="how" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">GridIntel is a desktop intelligence service. We do not sell solar panels or represent any installer. Our only product is independent analysis.</p>
+
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-title">Tell us about your site</div>
+        <div class="how-step-desc">Eight questions about your site type, location, available area, electricity spend, grid connection and goals. Takes under four minutes.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-title">We run the assessment</div>
+        <div class="how-step-desc">We pull PVGIS solar data for your coordinates, check the ESB Networks connection point, confirm SEAI eligibility and build the financial model.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-title">You receive a clear report</div>
+        <div class="how-step-desc">A structured plain-English report: what the site can generate, what it costs, what the return looks like and what the risks are — in one document.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">4</div>
+        <div class="how-step-title">We flag when you need specialists</div>
+        <div class="how-step-desc">We are clear about the limits of desktop analysis. Grid connection cost, planning risk and ecological constraints require specialist consultants — we tell you when and who.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTELLIGENCE ────────────────────────────── -->
+<section class="intel" id="intelligence">
+  <div class="section-inner">
+    <div class="section-tag">What we assess</div>
+    <h2 class="section-title">Intelligence, not just information</h2>
+    <p class="section-sub">A GridIntel assessment brings together five data sources that most developers and landowners have to find separately — or pay a specialist to retrieve.</p>
+
+    <div class="intel-grid">
+      <div class="intel-points">
+        <div class="intel-point">
+          <div class="intel-icon">☀️</div>
+          <div>
+            <div class="intel-point-title">PVGIS solar irradiance</div>
+            <div class="intel-point-desc">EU Joint Research Centre satellite data for your exact coordinates. Monthly and annual generation figures — not regional averages.</div>
+          </div>
+        </div>
+        <div class="intel-point">
+          <div class="intel-icon">⚡</div>
+          <div>
+            <div class="intel-point-title">ESB Networks grid analysis</div>
+            <div class="intel-point-desc">Nearest connection point identified. Minimum Cost Calculator run for your address. Capacity constraint status checked against the published heatmap.</div>
+          </div>
+        </div>
+        <div class="intel-point">
+          <div class="intel-icon">📋</div>
+          <div>
+            <div class="intel-point-title">Planning context</div>
+            <div class="intel-point-desc">Exempted development thresholds assessed. Local authority solar policy reviewed. Planning track record for similar projects in your county.</div>
+          </div>
+        </div>
+        <div class="intel-point">
+          <div class="intel-icon">💶</div>
+          <div>
+            <div class="intel-point-title">SEAI grant eligibility</div>
+            <div class="intel-point-desc">Current TAMS2 and commercial grant rates confirmed. Eligibility assessed by applicant type, technology and project scale.</div>
+          </div>
+        </div>
+        <div class="intel-point">
+          <div class="intel-icon">📊</div>
+          <div>
+            <div class="intel-point-title">Financial modelling</div>
+            <div class="intel-point-desc">Self-consumption savings, Clean Export Guarantee revenue, CapEx, net of grants, payback period and 25-year return — all in one model.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-aside">
+        <div class="intel-aside-title">Irish grid and solar context</div>
+        <div class="intel-stat-row">
+          <div class="intel-stat">
+            <div class="intel-stat-val">950–1,020 kWh/kWp/yr</div>
+            <div class="intel-stat-lbl">Typical solar yield range across Ireland — south-east significantly outperforms west coast</div>
+          </div>
+          <div class="intel-stat">
+            <div class="intel-stat-val">€18.9bn</div>
+            <div class="intel-stat-lbl">CRU PR6 grid investment 2026–2030 — largest grid capital programme in Irish history</div>
+          </div>
+          <div class="intel-stat">
+            <div class="intel-stat-val">6–24 months</div>
+            <div class="intel-stat-lbl">Typical ESB Networks connection timeline — longer for larger systems and constrained nodes</div>
+          </div>
+          <div class="intel-stat">
+            <div class="intel-stat-val">€5,000–60,000+</div>
+            <div class="intel-stat-lbl">Grid connection cost range depending on system size and distance to nearest suitable substation</div>
+          </div>
+          <div class="intel-stat">
+            <div class="intel-stat-val">50 kW–1 MW</div>
+            <div class="intel-stat-lbl">Target range for GridIntel assessments — farms, SMEs and community groups at commercial scale</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA STRIP ───────────────────────────────── -->
+<section class="cta-strip" id="cta">
+  <div class="cta-strip-inner">
+    <div>
+      <h2>Find out what your site can<br><em>generate</em> — in minutes.</h2>
+      <p style="font-size:14px;color:rgba(255,255,255,0.45);margin-top:0.75rem;">Free. No sign-up. No commitment. No sales call.</p>
+    </div>
+    <div>
+      <div class="cta-input-group">
+        <input type="text" class="cta-input" placeholder="Your Eircode (optional)" id="ctaEircode">
+        <a href="assess/" class="btn-primary" onclick="passEircode()">Start assessment →</a>
+      </div>
+      <p class="cta-strip-note">Or enter your county in the assessment tool. Eircode gives more accurate solar data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Grid<span>Intel</span> Ireland</div>
+        <p class="footer-tagline">Energy intelligence, grid assessment and solar advisory services for the Irish market.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links">
+          <h4>Service</h4>
+          <ul>
+            <li><a href="assess/">Free site assessment</a></li>
+            <li><a href="#services">Full assessment</a></li>
+            <li><a href="#services">Strategy review</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Intelligence</h4>
+          <ul>
+            <li><a href="#intelligence">What we assess</a></li>
+            <li><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener">PVGIS solar tool</a></li>
+            <li><a href="https://www.esbnetworks.ie/new-connections/generators-and-developers/capacity-checker" target="_blank" rel="noopener">ESB Capacity Heatmap</a></li>
+            <li><a href="https://www.seai.ie" target="_blank" rel="noopener">SEAI grants</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact/">Request assessment</a></li>
+            <li><a href="assess/">Free tool</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">
+        <strong style="color:rgba(255,255,255,0.35);">Important:</strong> All GridIntel assessments are desktop analyses based on publicly available data. They do not constitute specialist engineering, legal, planning or grid connection advice and should not be relied upon as such. Figures are indicative only. Grid connection costs, SEAI grant eligibility and planning requirements must be confirmed through formal specialist assessment. GridIntel Ireland is an independent advisory service and does not represent any solar installer, equipment supplier or grid operator.
+      </p>
+      <p class="footer-copy">© GridIntel Ireland 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── QUICK ESTIMATE CALCULATOR ──────────────────────
+let unit = 'acres';
+let mount = 'ground';
+
+const spendBands = [2000, 4000, 7000, 10000, 15000, 20000, 30000, 45000, 65000, 100000];
+const areaAcres  = [0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 10, 15, 20];
+const areaSqm    = [500, 1000, 1500, 2000, 3000, 5000, 8000, 12000, 16000, 20000, 28000, 40000];
+
+function setUnit(u) {
+  unit = u;
+  document.getElementById('btnAcres').classList.toggle('active', u === 'acres');
+  document.getElementById('btnSqm').classList.toggle('active', u === 'sqm');
+  updateEstimate();
+}
+
+function setMount(m) {
+  mount = m;
+  document.getElementById('btnGround').classList.toggle('active', m === 'ground');
+  document.getElementById('btnRoof').classList.toggle('active', m === 'roof');
+  updateEstimate();
+}
+
+function fmt(n) { return '€' + Math.round(n).toLocaleString(); }
+
+function updateEstimate() {
+  const areaIdx  = parseInt(document.getElementById('areaSlider').value) - 1;
+  const spendIdx = parseInt(document.getElementById('spendSlider').value) - 1;
+
+  const sqm = unit === 'acres'
+    ? (areaAcres[areaIdx] || 2) * 4047
+    : (areaSqm[areaIdx] || 4000);
+
+  const areaDisplay = unit === 'acres'
+    ? (areaAcres[areaIdx] || 2) + ' acres'
+    : (areaSqm[areaIdx] || 4000).toLocaleString() + ' m²';
+
+  document.getElementById('areaLabel').textContent = areaDisplay;
+
+  const spend = spendBands[spendIdx] || 15000;
+  document.getElementById('spendLabel').textContent = fmt(spend);
+
+  const density  = mount === 'roof' ? 0.12 : 0.085;
+  const usable   = sqm * (mount === 'roof' ? 0.75 : 0.65);
+  const kwp      = Math.min(Math.round(usable * density), 1000);
+  const yield_   = 950;
+  const gen      = kwp * yield_;
+  const rate     = 0.28;
+  const annualKwh = spend / rate;
+  const selfKwh  = Math.min(gen * 0.70, annualKwh);
+  const save     = selfKwh * rate;
+  const exportRev = (gen - selfKwh) * 0.135;
+  const total    = save + exportRev;
+  const capex    = kwp * (mount === 'roof' ? 1200 : 1050);
+  const net      = capex * 0.70;
+  const payback  = total > 0 ? (net / total).toFixed(1) : '—';
+
+  const sizeLabel = kwp >= 1000 ? (kwp/1000).toFixed(2) + ' MWp'
+                  : kwp >= 100  ? Math.round(kwp) + ' kWp'
+                  : kwp.toFixed(0) + ' kWp';
+
+  document.getElementById('estSize').textContent    = sizeLabel;
+  document.getElementById('estGen').textContent     = Math.round(gen).toLocaleString() + ' kWh/yr';
+  document.getElementById('estSave').textContent    = fmt(total) + '/yr';
+  document.getElementById('estPayback').textContent = payback + ' yrs';
+}
+
+// ── EIRCODE PASS-THROUGH ───────────────────────────
+function passEircode() {
+  const ec = document.getElementById('ctaEircode').value.trim();
+  if (ec) sessionStorage.setItem('gridintel_eircode', ec);
+}
+
+// ── SMOOTH SCROLL ──────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+updateEstimate();
+</script>
+
+</body>
+</html>

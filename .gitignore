@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.npm
+
+# Environment / local config
+.env
+.env.local
+.env.*.local
+*.local
+
+# Build output
+dist/
+build/
+.output/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Netlify / Vercel
+.netlify/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
